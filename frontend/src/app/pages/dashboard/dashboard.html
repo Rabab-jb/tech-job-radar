@@ -1,0 +1,71 @@
+<header class="page-head">
+  <h1>Qué tecnologías pide el mercado</h1>
+  <p class="lead">Frecuencia de cada tecnología en las ofertas cargadas. Pulsa una para ver con qué se combina y cómo evoluciona.</p>
+</header>
+
+@if (summary(); as s) {
+  @if (s.demo > 0) {
+    <p class="notice" role="note">
+      {{ s.demo }} de {{ s.total }} ofertas son <strong>datos sintéticos de demostración</strong>, no estadísticas reales del
+      mercado. Importa ofertas reales en la pestaña «Ofertas» para analizar el mercado de verdad.
+    </p>
+  }
+
+  <section class="filters" aria-label="Filtros">
+    <label>Rol
+      <select (change)="setFilter('role', $any($event.target).value)">
+        <option value="">Todos</option>
+        @for (r of roles; track r[0]) { <option [value]="r[0]">{{ r[1] }}</option> }
+      </select>
+    </label>
+    <label>Ciudad
+      <select (change)="setFilter('city', $any($event.target).value)">
+        <option value="">Todas</option>
+        @for (c of cityOptions(); track c) { <option [value]="c">{{ c }}</option> }
+      </select>
+    </label>
+    <label>Modalidad
+      <select (change)="setFilter('workMode', $any($event.target).value)">
+        <option value="">Todas</option>
+        @for (m of workModes; track m[0]) { <option [value]="m[0]">{{ m[1] }}</option> }
+      </select>
+    </label>
+    <label>Nivel
+      <select (change)="setFilter('seniority', $any($event.target).value)">
+        <option value="">Todos</option>
+        @for (l of seniorities; track l[0]) { <option [value]="l[0]">{{ l[1] }}</option> }
+      </select>
+    </label>
+  </section>
+
+  <section class="cards" aria-label="Resumen">
+    <div class="card"><span class="k">Ofertas</span><strong>{{ s.total }}</strong></div>
+    <div class="card"><span class="k">Remoto</span><strong>{{ pct(s.remote, s.total) }}%</strong></div>
+    <div class="card"><span class="k">Híbrido</span><strong>{{ pct(s.hybrid, s.total) }}%</strong></div>
+    <div class="card"><span class="k">Salario medio</span>
+      <strong>{{ s.avgSalary ? money(s.avgSalary) : '—' }}</strong>
+      <small>{{ s.withSalary }} ofertas con salario</small>
+    </div>
+  </section>
+}
+
+@if (error(); as message) { <p class="error" role="alert">{{ message }}</p> }
+
+<div class="grid">
+  <section class="panel" aria-labelledby="top-title">
+    <h2 id="top-title">Tecnologías más pedidas</h2>
+    <app-bar-list [items]="toBars(skills())" [selected]="selected()" (pick)="select($event)" />
+  </section>
+
+  <section class="panel" aria-labelledby="detail-title">
+    <h2 id="detail-title">{{ selected() ? selected() + ': detalle' : 'Detalle' }}</h2>
+    @if (selected()) {
+      <h3>Se pide junto a</h3>
+      <app-bar-list [items]="toBars(related())" />
+      <h3>Ofertas por mes</h3>
+      <app-sparkline [values]="trendValues()" [label]="'Ofertas por mes que mencionan ' + selected()" />
+    } @else {
+      <p class="muted">Selecciona una tecnología de la lista para ver con qué se combina.</p>
+    }
+  </section>
+</div>

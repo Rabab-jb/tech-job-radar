@@ -1,0 +1,51 @@
+<header class="page-head">
+  <h1>Tu perfil frente al mercado</h1>
+  <p class="lead">Marca las tecnologías que dominas de verdad. Verás qué parte de la demanda cubres, qué te falta y qué ofertas encajan mejor.</p>
+</header>
+
+<section class="panel">
+  <div class="toolbar">
+    <label>Rol objetivo
+      <select (change)="role.set($any($event.target).value)">
+        <option value="">Todos</option>
+        @for (r of roles; track r[0]) { <option [value]="r[0]">{{ r[1] }}</option> }
+      </select>
+    </label>
+    <button type="button" (click)="loadExample()">Cargar perfil de ejemplo</button>
+    <button type="button" class="primary" (click)="analyse()">Analizar ({{ chosen().size }})</button>
+  </div>
+
+  @for (group of groups(); track group.category) {
+    <fieldset>
+      <legend>{{ group.category }}</legend>
+      @for (skill of group.skills; track skill.name) {
+        <label class="skill" [class.on]="chosen().has(skill.name)">
+          <input type="checkbox" [checked]="chosen().has(skill.name)" (change)="toggle(skill.name)" />
+          {{ skill.name }}
+        </label>
+      }
+    </fieldset>
+  }
+  @if (error(); as text) { <p class="error" role="alert">{{ text }}</p> }
+</section>
+
+@if (result(); as r) {
+  <section class="panel" aria-live="polite">
+    <h2>Cobertura de la demanda: {{ r.coverage }}%</h2>
+    <p class="muted">Calculada sobre {{ r.analysedPostings }} ofertas y las 25 tecnologías más pedidas, ponderadas por frecuencia.</p>
+    <div class="cols">
+      <div><h3>Lo que ya cubres</h3><app-bar-list [items]="bars(r.strengths)" /></div>
+      <div><h3>Lo que más te falta</h3><app-bar-list [items]="bars(r.gaps)" /></div>
+    </div>
+    <h3>Ofertas que mejor encajan</h3>
+    <ol class="matches">
+      @for (m of r.bestMatches; track m.id) {
+        <li>
+          <strong>{{ m.title }}</strong> · {{ m.company }} · {{ m.city }}
+          <span class="pct">{{ m.matchPercent }}%</span>
+          @if (m.missingSkills.length) { <small>Te falta: {{ m.missingSkills.join(', ') }}</small> }
+        </li>
+      }
+    </ol>
+  </section>
+}

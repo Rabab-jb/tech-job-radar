@@ -1,0 +1,11 @@
+<header class="top">
+  <a class="brand" routerLink="/">Tech Job Radar</a>
+  <nav aria-label="Principal">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Mercado</a>
+    <a routerLink="/ofertas" routerLinkActive="active">Ofertas</a>
+    <a routerLink="/perfil" routerLinkActive="active">Mi perfil</a>
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>
