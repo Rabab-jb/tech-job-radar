@@ -1,0 +1,12 @@
+# Render Blueprint: one free web service (API + Angular app) that talks to an external Postgres.
+services:
+  - type: web
+    name: tech-job-radar
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false # paste the connection string, ending in ?sslmode=require
+      - key: SEED_ON_START
+        value: "true"

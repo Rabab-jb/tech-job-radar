@@ -56,6 +56,10 @@ cd frontend && npm ci
 npm start             # http://localhost:4200, con proxy de /api al backend
 ```
 
+## Despliegue
+
+Consulta [DEPLOY.md](DEPLOY.md) para una configuración gratuita: Neon para PostgreSQL y un único servicio web en Render que sirve la API y la aplicación Angular (`Dockerfile`, `render.yaml`). Con `STATIC_DIR` la API sirve el frontend compilado y con `SEED_ON_START=true` carga los datos de demostración sintéticos en una base de datos vacía.
+
 ## Tests
 
 ```bash
